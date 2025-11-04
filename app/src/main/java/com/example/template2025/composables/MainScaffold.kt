@@ -20,6 +20,7 @@ import com.example.template2025.navigation.Route
 import com.example.template2025.screens.HomeScreen
 import com.example.template2025.screens.ProfileScreen
 import com.example.template2025.screens.SettingsScreen
+import com.example.template2025.viewModel.AppViewModel
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -28,7 +29,7 @@ data class BottomItem(val route: String, val label: String, val icon: ImageVecto
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MainScaffold(onLogoutClick: () -> Unit, onNavigateToAuth: () -> Unit) {
+fun MainScaffold(onLogoutClick: () -> Unit, onNavigateToAuth: () -> Unit, viewModel: AppViewModel) {
     val nav = rememberNavController()
     val items = listOf(
         BottomItem(Route.Home.route, "Inicio", Icons.Filled.Home),
@@ -85,7 +86,7 @@ fun MainScaffold(onLogoutClick: () -> Unit, onNavigateToAuth: () -> Unit) {
             }
         ) { innerPadding ->
             NavHost(navController = nav, startDestination = Route.Home.route, modifier = Modifier.padding(innerPadding)) {
-                composable(Route.Home.route)     { HomeScreen() }
+                composable(Route.Home.route)     { HomeScreen(viewModel) }
                 composable(Route.Profile.route)  { ProfileScreen() }
                 composable(Route.Settings.route) { SettingsScreen() }
             }
